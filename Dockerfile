@@ -1,7 +1,7 @@
 FROM alpine:latest
 
 # Create a simple ash script
-RUN echo -e '#!/bin/sh\necho "Hello World"' > /hello.sh
+RUN echo -e '#!/bin/sh\necho "Hello ${WORLD:-World}"' > /hello.sh
 
 # Make the script executable
 RUN chmod +x /hello.sh

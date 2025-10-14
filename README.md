@@ -9,7 +9,7 @@ This is a minimal Docker image based on Alpine Linux that runs a simple shell sc
 ## Dockerfile Overview
 
 The Dockerfile uses the `alpine:latest` base image and creates a lightweight container that:
-1. Creates a shell script (`/hello.sh`) with the command `echo "Hello World"`.
+1. Creates a shell script (`/hello.sh`) with the command `echo "Hello ${WORLD:-World}"`.
 2. Sets the script as executable.
 3. Configures the script as the entrypoint to run when the container starts.
 
@@ -33,6 +33,22 @@ docker run --rm hello-world
 
 - The `--rm` flag ensures the container is removed after it exits.
 - The container will print "Hello World" to the console and then exit.
+
+## Environment Variables
+
+The container supports the `WORLD` environment variable:
+- If `WORLD` is not set, it defaults to "World"
+- If `WORLD` is set, it will be used in place of "World"
+
+Example with custom WORLD value:
+```bash
+docker run --rm -e WORLD="Universe" hello-world
+```
+
+Expected output with the above command:
+```
+Hello Universe
+```
 
 ## Expected Output
 
